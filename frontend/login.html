@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Anomaly Detection System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card" style="max-width: 500px; margin: 0 auto;">
+            <div class="card-header">
+                <h1>🔐 Login</h1>
+                <p>Login Anomaly Detection System</p>
+            </div>
+
+            <!-- Alerts -->
+            <div id="alert-container"></div>
+
+            <!-- Main Login Form -->
+            <form id="login-form" onsubmit="return false;">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        class="form-control" 
+                        placeholder="Enter your username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        class="form-control" 
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button type="button" class="btn btn-primary btn-block btn-lg" id="login-btn">
+                    Login
+                </button>
+            </form>
+
+            <!-- OTP Verification Form (Initially Hidden) -->
+            <div id="otp-section" class="hidden">
+                <div class="alert alert-warning mt-2">
+                    <strong>⚠️ Anomaly Detected!</strong><br>
+                    For your security, we need to verify your identity. An OTP has been sent to your registered email.
+                </div>
+
+                <div id="risk-info" class="mt-2">
+                    <h3>Detection Details</h3>
+                    <div class="risk-indicator">
+                        <span>Risk Level:</span>
+                        <div class="risk-bar">
+                            <div id="risk-bar-fill" class="risk-bar-fill" style="width: 0%"></div>
+                        </div>
+                        <span id="risk-level-text" class="badge"></span>
+                    </div>
+                    <p><small>Anomaly Score: <strong id="anomaly-score">0.00</strong></small></p>
+                </div>
+
+                <form id="otp-form" onsubmit="return false;">
+                    <div class="form-group">
+                        <label for="otp-code">Enter OTP</label>
+                        <input 
+                            type="text" 
+                            id="otp-code" 
+                            class="form-control" 
+                            placeholder="Enter 6-digit OTP"
+                            maxlength="6"
+                            required
+                        >
+                        <small style="display: block; margin-top: 5px; color: #6b7280;">
+                            OTP Code (Demo): <strong id="otp-display"></strong>
+                        </small>
+                    </div>
+
+                    <button type="submit" class="btn btn-success btn-block">
+                        Verify OTP
+                    </button>
+                </form>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Processing...</p>
+            </div>
+
+            <div class="text-center mt-3">
+                <p>Don't have an account? <a href="register.html">Register here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

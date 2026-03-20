@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Anomaly Detection System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card" style="max-width: 800px; margin: 0 auto;">
+            <div class="card-header">
+                <h1>🔐 Login Anomaly Detection System</h1>
+                <p>AI-Powered Security for Web Applications</p>
+            </div>
+
+            <div style="text-align: center; margin: 40px 0;">
+                <p style="font-size: 1.1rem; color: #4b5563; line-height: 1.8;">
+                    This system uses advanced machine learning algorithms to detect suspicious login attempts
+                    and protect user accounts from unauthorized access.
+                </p>
+            </div>
+
+            <div style="background: #f3f4f6; padding: 30px; border-radius: 8px; margin: 30px 0;">
+                <h2 style="margin-bottom: 20px;">✨ Key Features</h2>
+                <ul style="line-height: 2.5; color: #4b5563;">
+                    <li><strong>Real-time Anomaly Detection:</strong> Identifies suspicious login patterns instantly</li>
+                    <li><strong>ML-Based Analysis:</strong> Uses ensemble of Isolation Forest, SVM, and Random Forest</li>
+                    <li><strong>Adaptive Authentication:</strong> Triggers additional verification for risky logins</li>
+                    <li><strong>Behavioral Analytics:</strong> Tracks login velocity, device changes, and time patterns</li>
+                    <li><strong>IP Reputation Tracking:</strong> Monitors and blocks suspicious IP addresses</li>
+                    <li><strong>Comprehensive Dashboard:</strong> View login history and security metrics</li>
+                </ul>
+            </div>
+
+            <div style="display: flex; gap: 20px; justify-content: center; margin-top: 40px;">
+                <a href="login.html" class="btn btn-primary btn-lg">Login</a>
+                <a href="register.html" class="btn btn-success btn-lg">Register</a>
+                <a href="admin.html" class="btn btn-danger btn-lg">Admin Panel</a>
+            </div>
+
+            <div style="margin-top: 50px; padding: 20px; border-top: 2px solid #e5e7eb;">
+                <h3 style="margin-bottom: 15px;">📊 How It Works</h3>
+                <p style="color: #6b7280; line-height: 1.8;">
+                    The system captures login metadata (IP, device, location) and extracts behavioral features.
+                    These features are analyzed by multiple ML models that work together to calculate a risk score.
+                    Based on the risk level, the system can allow login, require additional authentication (OTP),
+                    or block the attempt entirely.
+                </p>
+            </div>
+
+            <div style="margin-top: 30px; text-align: center; color: #6b7280;">
+                <p><strong>Research-Based Implementation</strong></p>
+                <p>Based on "Login Anomaly Detection System for Web Apps" research paper</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Redirect if already logged in
+        document.addEventListener('DOMContentLoaded', () => {
+            if (isAuthenticated()) {
+                const userData = getUserData();
+                if (userData && userData.username === 'admin') {
+                    window.location.href = 'admin.html';
+                } else {
+                    window.location.href = 'dashboard.html';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

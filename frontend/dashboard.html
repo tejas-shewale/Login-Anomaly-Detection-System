@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Anomaly Detection System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="nav">
+            <h2>🔐 Login Anomaly Detection</h2>
+            <div class="user-info">
+                <span id="username-display">Loading...</span>
+                <button class="btn btn-danger" id="logout-btn">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Welcome Card -->
+        <div class="card">
+            <div class="dashboard-header">
+                <div>
+                    <h1>Welcome, <span id="user-fullname">User</span>!</h1>
+                    <p>Your account security dashboard</p>
+                </div>
+                <div>
+                    <div class="badge" id="risk-badge">Risk: Low</div>
+                </div>
+            </div>
+
+            <!-- User Risk Score -->
+            <div class="alert alert-info">
+                <div style="flex: 1;">
+                    <strong>Your Security Score</strong>
+                    <div class="risk-indicator mt-1">
+                        <div class="risk-bar">
+                            <div id="user-risk-bar" class="risk-bar-fill risk-low" style="width: 0%"></div>
+                        </div>
+                        <span id="user-risk-score">0.0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login History Card -->
+        <div class="card">
+            <div class="dashboard-header">
+                <div>
+                    <h2>📊 Recent Login Activity</h2>
+                    <p class="mb-2">Track your recent login attempts and security events</p>
+                </div>
+                <button class="btn btn-primary" onclick="loadLoginHistory()">Refresh</button>
+            </div>
+
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Loading login history...</p>
+            </div>
+
+            <div id="login-history-container" class="hidden">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Location</th>
+                                <th>Device</th>
+                                <th>IP Address</th>
+                                <th>Status</th>
+                                <th>Risk</th>
+                            </tr>
+                        </thead>
+                        <tbody id="login-history-tbody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="no-history" class="text-center hidden" style="padding: 40px;">
+                <p style="color: #6b7280;">No login history available</p>
+            </div>
+        </div>
+
+        <!-- Security Tips Card -->
+        <div class="card">
+            <h2>🛡️ Security Tips</h2>
+            <ul style="line-height: 2; color: #4b5563;">
+                <li>Always use strong, unique passwords for your account</li>
+                <li>Enable two-factor authentication when available</li>
+                <li>Be cautious of unusual login alerts</li>
+                <li>Regularly review your login history</li>
+                <li>Don't share your credentials with anyone</li>
+                <li>Log out from shared or public devices</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

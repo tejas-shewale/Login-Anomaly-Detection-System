@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Anomaly Detection System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Hide body content until authentication is verified */
+        body.auth-checking {
+            visibility: hidden;
+        }
+    </style>
+</head>
+<body class="auth-checking">
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="nav">
+            <h2>👨‍💼 Admin Dashboard</h2>
+            <div class="nav-links">
+                <a href="#stats">Statistics</a>
+                <a href="#anomalies">Anomalies</a>
+                <a href="#users">Users</a>
+            </div>
+            <button class="btn btn-danger" id="logout-btn">Logout</button>
+        </nav>
+
+        <!-- Statistics Section -->
+        <div id="stats">
+            <h2 class="mb-2">📈 System Statistics</h2>
+            <div class="stats-grid" id="stats-grid">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Recent Anomalies Card -->
+        <div class="card" id="anomalies">
+            <div class="dashboard-header">
+                <h2>🚨 Recent Anomaly Alerts</h2>
+                <button class="btn btn-primary" onclick="loadAnomalies()">Refresh</button>
+            </div>
+
+            <div id="loading-anomalies" class="loading">
+                <div class="spinner"></div>
+                <p>Loading anomalies...</p>
+            </div>
+
+            <div id="anomalies-container" class="hidden">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>User ID</th>
+                                <th>Timestamp</th>
+                                <th>Type</th>
+                                <th>Severity</th>
+                                <th>Score</th>
+                                <th>Action</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="anomalies-tbody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="no-anomalies" class="text-center hidden" style="padding: 40px;">
+                <p style="color: #6b7280;">✅ No anomalies detected</p>
+            </div>
+        </div>
+
+        <!-- All Users Card -->
+        <div class="card" id="users">
+            <div class="dashboard-header">
+                <h2>👥 All Users</h2>
+                <button class="btn btn-primary" onclick="loadUsers()">Refresh</button>
+            </div>
+
+            <div id="loading-users" class="loading">
+                <div class="spinner"></div>
+                <p>Loading users...</p>
+            </div>
+
+            <div id="users-container" class="hidden">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Full Name</th>
+                                <th>Risk Score</th>
+                                <th>Last Login</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-tbody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Features Info Card -->
+        <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <h2 style="color: white;">🔐 Admin-Only Features</h2>
+            <div style="margin-top: 15px;">
+                <ul style="line-height: 2;">
+                    <li><strong>System-Wide Visibility:</strong> View all users, logins, and anomalies across the entire system</li>
+                    <li><strong>User Management:</strong> Block/unblock suspicious user accounts</li>
+                    <li><strong>Security Analytics:</strong> Monitor trends, patterns, and aggregate statistics</li>
+                    <li><strong>Anomaly Response:</strong> Review and respond to security alerts from all users</li>
+                    <li><strong>IP Reputation:</strong> Track and manage IP addresses with suspicious activity</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Model Information Card -->
+        <div class="card">
+            <h2>🤖 ML Models Information</h2>
+            <div style="background: #f3f4f6; padding: 20px; border-radius: 8px;">
+                <h3>Ensemble Anomaly Detection System</h3>
+                <p style="margin-top: 10px; color: #4b5563;">
+                    The system uses an ensemble of machine learning models:
+                </p>
+                <ul style="margin-top: 15px; line-height: 2; color: #4b5563;">
+                    <li><strong>Isolation Forest (35% weight):</strong> Unsupervised learning for detecting unknown attack patterns</li>
+                    <li><strong>One-Class SVM (35% weight):</strong> Outlier detection for abnormal login behavior</li>
+                    <li><strong>Random Forest Classifier (30% weight):</strong> Supervised learning for known attack signatures</li>
+                </ul>
+                <p style="margin-top: 15px; color: #4b5563;">
+                    <strong>Risk Thresholds:</strong><br>
+                    • Low Risk: Score &lt; 0.3<br>
+                    • Medium Risk: 0.3 ≤ Score &lt; 0.8<br>
+                    • High Risk: Score ≥ 0.8
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
